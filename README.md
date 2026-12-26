@@ -1,72 +1,72 @@
 # Banda do Oliver
 
-Piano e bateria para crianças, com músicas guiadas, escalas e ritmos. Funciona offline no Android e no navegador.
+A piano and drum kit for children to explore music, play with sounds, and invent their own melodies and beats. It works offline on Android and in a browser.
 
-| Bateria | Piano |
+| Drums | Piano |
 |:---:|:---:|
-| ![Bateria com a capivara de fones e uma batida na grade de oito passos](docs/screenshots/bateria.jpg) | ![Teclado de duas oitavas com opções de sons, músicas e escalas](docs/screenshots/piano.jpg) |
+| ![A capybara wearing headphones at a drum kit above an eight-step beat](docs/screenshots/bateria.jpg) | ![Two-octave piano with controls for sounds, songs, and scales](docs/screenshots/piano.jpg) |
 
-## Rodar no computador
+## Run in a browser
 
-Use Node.js 20 ou posterior com npm. Não há dependências externas.
+Use Node.js 20 or newer with npm. No external packages are required.
 
-1. No terminal da pasta do projeto, execute `npm run dev`.
-2. Abra [http://127.0.0.1:4173](http://127.0.0.1:4173) no navegador.
-3. Depois de editar o código em `dist/`, execute `npm run build` e `npm test`.
+1. Run `npm run dev` in the project folder.
+2. Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+3. After editing files in `dist/`, run `npm run build` and `npm test`.
 
-Para tocar sem servidor, abra `dist/Banda-do-Oliver.html` diretamente. Ele contém as imagens, os sons e o código. O arquivo é gerado por `build-offline.mjs`.
+To play without a server, open `dist/Banda-do-Oliver.html` directly. The build script, `build-offline.mjs`, bundles the code, images and sounds in this file.
 
-## Como tocar
+## How to play
 
-- Toque nas peças da bateria ou arraste o dedo pelos quadradinhos para montar uma batida. O botão verde inicia e para a reprodução.
-- Troque de instrumento sem interromper a batida. O teclado permite acordes e o deslizamento dos dedos. Os pequenos círculos representam as voltas da gravação.
-- O botão vermelho inicia uma gravação sobre o que já existe. Toque nele novamente para repetir o resultado. A gravação termina automaticamente depois de quatro voltas. A bateria se repete a cada oito ou dezesseis passos. O piano aceita notas mais curtas do que cada passo da bateria.
-- Toque no nome do app para alternar a tela cheia. Abra a pasta com estrela para guardar músicas ou mudar a velocidade. Os dados ficam no armazenamento local do navegador, sem sincronização entre aparelhos. A disponibilidade do armazenamento depende do navegador, sobretudo ao abrir o HTML como arquivo local.
-- No computador, use as teclas de 1 a 4 para a bateria. B e P alternam os instrumentos. No piano, A S D F G H J K são as teclas brancas e W E T Y U as pretas. R inicia ou encerra a gravação. Esc interrompe a reprodução.
+- Tap the drums or drag across the squares to build a beat. The green button starts and stops playback.
+- Switch instruments while the beat keeps playing. Play chords or slide across the piano keys. The small circles show the recording loops.
+- Tap the red button to record over the current song. Tap again to loop the result. Recording ends automatically after four loops. The drums repeat every eight or sixteen steps. Piano notes can be shorter than a drum step.
+- Tap the app name to toggle full screen. Open the star folder to save songs or adjust the tempo. Songs stay in local storage on each device. Storage availability varies by browser, especially when opening a local HTML file.
+- In a browser, press **1–4** for the drums and **B** or **P** to switch instruments. Play white keys with **A S D F G H J K** and black keys with **W E T Y U**. Hold **Shift** for the second octave. Press **R** to start or finish recording and **Esc** to stop playback.
 
-## Ritmos de bateria
+## Drum beats
 
-- **Ritmos** abre 12 batidas criadas na grade com as quatro amostras locais. Os nomes de estilos indicam inspirações rítmicas simplificadas. Toque em um cartão para ouvir só a bateria e novamente para parar. Feche com × para cancelar. **Usar batida** aplica o ritmo e a velocidade indicados, preservando as notas de piano.
-- **Sortear** toca uma batida diferente. A seta de desfazer recupera a composição anterior.
-- **+ B** copia os oito passos de A. Toque em A ou B para parar e editar essa parte. Ao tocar, a grade acompanha as duas partes. A pasta com estrela permite voltar a usar apenas A.
-- **Virada** alterna quatro finais para os últimos quatro passos de B. Se necessário, cria B primeiro. Com a bateria parada, a reprodução começa pela parte B. Durante a reprodução, a virada entra sem reiniciar a batida.
+- **Beats** opens twelve patterns made with four local samples. Each style is a simplified introduction to a rhythm. Tap a card to preview the drums alone, tap again to stop, or close with **×** to cancel. **Use beat** applies the pattern and tempo while keeping your piano notes.
+- **Shuffle** plays a different beat. The undo arrow restores your previous composition.
+- **+ B** copies the eight steps of part A. Tap A or B to stop and edit that part. The grid follows both parts during playback. Open the star folder to keep only A.
+- **Fill** cycles through four endings for the last four steps of B, creating B if needed. If playback is stopped, it starts at B. During playback, the fill joins in without restarting the beat.
 
-## Som e privacidade
+## Sound and privacy
 
-O app toca amostras locais através da Web Audio API. Bumbo, caixa e a primeira volta da batida foram extraídos da prévia original da Banda do Oliver gerada com Sound. O prato, o tom e a nota de piano são amostras individuais geradas com Sound. A afinação das teclas usa a velocidade de reprodução da amostra. O botão vermelho registra os toques. O app não acessa o microfone.
+The app plays local samples through the Web Audio API. The kick, snare, and first beat loop came from the original Banda do Oliver preview generated with Sound. Sound also generated individual cymbal, tom, and piano samples. Playback speed sets the pitch of each piano key. The red button records the notes and drum hits you play. The app does not access the microphone.
 
-## Teste de som
+## Sound check
 
-Na pasta com estrela, **Testar som** toca uma nota isolada e permite selecionar a Web Audio API ou o reprodutor de mídia do navegador. No modo padrão o teste mede a amplitude na saída do compressor. No alternativo responde ao evento de reprodução do elemento de áudio. Nenhum dos dois consegue observar o volume físico do aparelho. A preferência é local. O modo alternativo pode ter uma latência maior ou restrições de reprodução simultânea dependendo do navegador.
+In the star folder, **Test sound** plays a single note and lets you switch between the Web Audio API and the browser’s media player. The default test measures the compressor output. The alternative checks the media player’s playback event. Neither can measure the physical speaker volume. The app remembers your choice locally. The alternative may add latency or limit simultaneous notes, depending on your browser.
 
 ## Android
 
-[Baixe o APK da versão mais recente](https://github.com/halan/banda-do-oliver/releases/latest) e abra o arquivo em um aparelho com Android 8 ou posterior e WebView atualizado.
+[Download the APK from the latest release](https://github.com/halan/banda-do-oliver/releases/latest) and open it on a device running Android 8 or later with an up-to-date WebView.
 
-A versão 1.12.1 usa a assinatura de produção. O Android impede a instalação sobre as versões de teste anteriores. **Desinstalar apaga as músicas locais.** Se precisar mantê-las, preserve a instalação de teste.
+Production signing began with version 1.12.1. Android cannot install a production build over an earlier test build. **Uninstalling deletes local songs.** Keep the test installation if you need those songs.
 
-Para compilar, configure `JAVA_HOME` para o JDK 17 e `ANDROID_HOME` para um SDK com Android Platform 35 e Build Tools 35.0.0. Também são necessários Bash, zip e unzip.
+To build the APK, set `JAVA_HOME` to JDK 17 and `ANDROID_HOME` to an SDK with Android Platform 35 and Build Tools 35.0.0. You also need Bash, zip, and unzip.
 
-- `npm run android` gera o APK de teste.
-- `npm run android:release` gera o APK de produção em `android/build/`. Forneça um keystore PKCS12 em `.android-signing/release.p12` com o alias `oliver` e a senha em `.android-signing/keystore.pass`. A chave e o keystore devem usar a mesma senha. Guarde uma cópia segura dos dois arquivos fora do repositório para assinar futuras atualizações.
+- `npm run android` builds the test APK.
+- `npm run android:release` builds the production APK in `android/build/`. Provide a PKCS12 keystore at `.android-signing/release.p12` with the alias `oliver` and the password in `.android-signing/keystore.pass`. The key and keystore must share a password. Keep a secure backup of both files outside the repository to sign future updates.
 
-## Sons do teclado
+## Keyboard sounds
 
-No piano, toque em **Sons** e experimente os cartões. Cada toque seleciona um timbre e toca uma nota de exemplo. Use **Tocar** para voltar. O botão assume o ícone e o nome do timbre escolhido. No guia, o mesmo ícone aparece à direita, embaixo da sequência de notas.
+Tap **Sounds** on the piano and try the cards. Each tap selects a sound and plays a sample note. Tap **Play** to return. The button shows the selected sound’s icon and name. In guided play, the same icon appears below the note sequence on the right.
 
-A escolha altera todas as notas do teclado da música atual, incluindo as já gravadas. A bateria continua tocando. Abrir o seletor durante uma gravação conclui a tomada. As músicas antigas usam o piano original. A seta de desfazer recupera o som anterior.
+Changing the sound affects every piano note in the current song, including recorded notes. The drums keep playing. Opening the picker while recording ends the take. Older songs use the original piano. The undo arrow restores the previous sound.
 
-Baixo, Robô, Sinos, Arcade, Flauta, Marimba e Galáxia usam amostras sintéticas de uma nota cada. Para regenerar esses WAVs, execute `node scripts/timbres.mjs` antes de atualizar o HTML offline. O baixo soa duas oitavas abaixo do piano.
+Bass, Robot, Bells, Arcade, Flute, Marimba, and Galaxy each use a single synthesized note. To regenerate these WAV files, run `node scripts/timbres.mjs` before rebuilding the offline HTML. Bass sounds two octaves below the piano.
 
-## Piano e repertório
+## Piano and songbook
 
-São 25 teclas de Dó 4 até Dó 6. No computador, segure Shift para tocar a segunda oitava com os mesmos atalhos. Em **Músicas**, escolha uma melodia e siga a estrela ou use **Ouvir**. A tartaruga diminui a velocidade. Toque em um bloco para ouvir aquela nota e praticar a partir dela. O traço na base do bloco cresce com a duração da nota. **Tocar** reinicia o guia e **×** volta ao piano livre. O botão vermelho sai do guia e grava na composição atual.
+The piano has 25 keys from C4 to C6. Open **Songs**, choose a melody, and follow the star or tap **Listen**. The turtle slows down playback. Tap a block to hear its note and practice from there. Longer lines at the bottom of each block indicate longer notes. **Play** restarts the guide. **×** returns to free play. The red button leaves the guide and records into your current song.
 
-Em **Escalas**, siga a estrela na subida e na descida ou improvise pelas teclas coloridas. As teclas cinza também tocam. Experimente começar pela pentatônica de Dó e comparar o Fá de Dó maior com o Fá sustenido de Sol maior.
+In **Scales**, follow the star up and down or improvise on the colored keys. The gray keys still play. Start with C pentatonic, then compare F in C major with F sharp in G major.
 
-As melodias em `dist/lessons.js` são reduções didáticas para uma voz, tocadas pela amostra local do piano. As fontes históricas de domínio público são as seguintes.
+The melodies in `dist/lessons.js` are simplified single-voice arrangements for learning, played with local samples. Historical public-domain sources include the following works.
 
-- [Brilha, Estrelinha](https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265/300e_%28Mozart%2C_Wolfgang_Amadeus%29) usa o tema francês das variações K. 265 de Mozart, Breitkopf & Härtel, 1878, prancha W.A.M. 265.
-- [Frei João](https://imslp.org/wiki/Rondes_avec_jeux_et_petites_chansons_traditionnelles_%28Lebouc%2C_Charles%29) usa a cantiga Frère Jacques da coletânea de Charles Lebouc, Augener, cerca de 1885, transposta para Fá maior.
-- [Ode à Alegria](https://imslp.org/wiki/Symphony_No.9_-_An_die_Freude_%28Beethoven%2C_Ludwig_van%29) traz os oito compassos iniciais do tema do quarto movimento da 9ª Sinfonia de Beethoven, Breitkopf & Härtel, 1864, transpostos para Dó maior.
-- [Minueto em Sol](https://imslp.org/wiki/Bach-anh-114_%28Bach%2C_Johann_Sebastian%29) traz os primeiros oito compassos de Christian Petzold, BWV Anh. 114, caderno de Anna Magdalena Bach, manuscrito Mus.ms. Bach P 225, p. 44, cerca de 1725–1740.
+- [Twinkle, Twinkle, Little Star](https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265/300e_%28Mozart%2C_Wolfgang_Amadeus%29) uses the French theme from Mozart’s variations K. 265, Breitkopf & Härtel, 1878, plate W.A.M. 265.
+- [Brother John](https://imslp.org/wiki/Rondes_avec_jeux_et_petites_chansons_traditionnelles_%28Lebouc%2C_Charles%29) uses Frère Jacques from Charles Lebouc’s collection, Augener, circa 1885, transposed to F major.
+- [Ode to Joy](https://imslp.org/wiki/Symphony_No.9_-_An_die_Freude_%28Beethoven%2C_Ludwig_van%29) uses the first eight bars of the theme from the fourth movement of Beethoven’s Symphony No. 9, Breitkopf & Härtel, 1864, transposed to C major.
+- [Minuet in G](https://imslp.org/wiki/Bach-anh-114_%28Bach%2C_Johann_Sebastian%29) uses the first eight bars of Christian Petzold’s BWV Anh. 114 from the Notebook for Anna Magdalena Bach, manuscript Mus.ms. Bach P 225, p. 44, circa 1725–1740.
