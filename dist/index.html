@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Banda do Oliver</title>
+<meta name="theme-color" content="#11264a">
+<meta name="description" content="Monte uma batida, toque o piano e guarde suas músicas neste aparelho.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./img/oliver-192.png">
+<link rel="preload" as="image" href="./img/kit.webp">
+<link rel="preload" as="image" href="./img/keys.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="viewport" aria-label="Banda do Oliver">
+  <div id="band" data-view="kit">
+    <section id="stage" aria-label="Instrumentos">
+      <header>
+        <button id="brand" aria-label="Banda do Oliver, alternar tela cheia" title="Tela cheia"></button>
+        <nav aria-label="Instrumento">
+          <button id="kit-tab" aria-label="Bateria" aria-pressed="true"></button>
+          <button id="keys-tab" aria-label="Piano" aria-pressed="false"></button>
+        </nav>
+        <button id="undo" aria-label="Desfazer" title="Desfazer"></button>
+        <button id="folder" aria-label="Minhas músicas e ajustes" title="Minhas músicas e ajustes"></button>
+      </header>
+      <div id="kit" aria-label="Bateria"></div>
+      <div id="beatTools">
+        <button id="beats">🥁 Ritmos</button>
+        <button id="shuffle">🎲 Sortear</button>
+        <div id="parts">
+          <button id="partA" aria-label="Parte A">A</button>
+          <button id="partB">+ B</button>
+        </div>
+        <button id="fill">✨ Virada</button>
+      </div>
+      <div id="mini" hidden>
+        <div id="explore">
+          <button id="tone" aria-haspopup="dialog"></button>
+          <button id="tunes">🎵 Músicas</button>
+          <button id="scales">🌈 Escalas</button>
+        </div>
+        <div id="lesson" hidden>
+          <div id="lessonBar">
+            <button id="choose"></button>
+            <button id="listen">▶ Ouvir</button>
+            <button id="practice">☝ Tocar</button>
+            <button id="slow" aria-label="Mais devagar" aria-pressed="false">🐢</button>
+            <button id="leave" aria-label="Voltar ao piano livre">×</button>
+          </div>
+          <div id="sequence"></div>
+          <div id="progress"></div>
+          <button id="lessonTone" aria-haspopup="dialog"></button>
+        </div>
+        <div class="patch"></div>
+        <div id="rail" aria-label="Batida da bateria"></div>
+        <div id="pages" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+    <section id="deck" aria-label="Mesa de música">
+      <div id="transport">
+        <button id="play" aria-label="Tocar" aria-pressed="false" title="Tocar ou parar">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 13 Q26 3 35 8 L90 44 Q99 50 90 56 L35 92 Q26 97 26 87 Z"/><rect x="21" y="21" width="58" height="58" rx="9"/></svg>
+        </button>
+        <button id="record" aria-label="Gravar" aria-pressed="false" title="Gravar o que você toca"></button>
+      </div>
+      <div id="grid" role="group" aria-label="Grade da bateria"></div>
+      <div id="keyboard" role="group" aria-label="Piano de duas oitavas" hidden></div>
+    </section>
+    <div id="sparks" aria-hidden="true"></div>
+  </div>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="soundTest" aria-labelledby="soundHeading">
+  <div class="head"><img src="./img/oliver-192.png" width="52" height="52" alt=""><h1 id="soundHeading">Teste de som</h1><button id="soundClose" class="round" aria-label="Fechar teste">×</button></div>
+  <div class="inside">
+    <p id="testStatus" role="status" aria-live="polite">Toque em um dos botões para ouvir o piano.</p>
+    <div class="tools"><button id="testWeb">Som padrão</button><button id="testMedia">Som alternativo</button></div>
+    <p>Ficou mudo? Teste o outro botão e confira o volume de mídia. Se estiver na prévia do ChatGPT, abra o app no Safari ou Chrome.</p>
+    <a id="openSite" href="https://banda-do-oliver.halanpin.chatgpt.site/?som=2" target="_blank" rel="noopener">Abrir o aplicativo no navegador</a>
+    <button class="mint" id="testDone">Voltar aos instrumentos</button>
+  </div>
+</dialog>
+<dialog id="toneBook" aria-labelledby="toneTitle">
+  <div class="head"><img src="./img/oliver-192.png" width="52" height="52" alt=""><h1 id="toneTitle">Escolha o som das teclas</h1><button class="round" id="toneClose" aria-label="Voltar ao teclado">×</button></div>
+  <div id="toneList"></div>
+  <div class="toneFooter"><button class="mint" id="toneDone">✓ Tocar</button></div>
+</dialog>
+<dialog id="beatBook" aria-labelledby="beatTitle">
+  <div class="head"><img src="./img/oliver-192.png" width="52" height="52" alt=""><h1 id="beatTitle">Ouça as batidas</h1><button class="round" id="beatClose" aria-label="Cancelar">×</button></div>
+  <div id="beatList"></div>
+  <div class="beatFooter">
+    <span id="beatStatus" role="status">Toque para ouvir</span>
+    <button id="useBeat" class="mint" disabled>✓ Usar batida</button>
+  </div>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalogTitle">
+  <div class="head"><img src="./img/oliver-192.png" width="52" height="52" alt=""><h1 id="catalogTitle"></h1><button class="round" id="dismiss" aria-label="Fechar">×</button></div>
+  <div id="choices" class="inside"></div>
+</dialog>
+<dialog id="library" aria-labelledby="libraryTitle">
+  <div class="head"><img src="./img/oliver-192.png" width="52" height="52" alt=""><h1 id="libraryTitle">Minhas músicas</h1><button class="round" id="close" aria-label="Voltar aos instrumentos">×</button></div>
+  <div class="inside">
+    <div class="tools">
+      <button id="save" class="mint">★ Guardar música</button>
+      <button id="new" class="yellow">＋ Nova música</button>
+    </div>
+    <div id="songs"></div>
+    <div class="tempo">
+      <label for="speed">Velocidade</label>
+      <button class="round" id="slower" aria-label="Mais devagar">−</button>
+      <input type="range" min="60" max="156" step="1" id="speed">
+      <button class="round" id="faster" aria-label="Mais rápido">+</button>
+      <output for="speed" id="bpm"></output>
+    </div>
+    <div class="tools clear">
+      <button id="clear-kit">Limpar bateria</button>
+      <button id="clear-keys">Limpar piano</button>
+      <button id="demo">Batida inicial</button>
+    </div>
+    <button id="shorten" hidden>Manter só a parte A</button>
+    <p id="help">Toque nos quadradinhos para montar a batida. Aperte o botão vermelho e toque nos instrumentos para gravar. No piano, cabem até quatro blocos de oito passos.</p>
+    <button id="speaker">Testar som</button>
+    <div class="tools extra"><button id="screen">Tela cheia</button><button id="download">Baixar HTML offline</button></div>
+    <p id="storage"></p>
+  </div>
+</dialog>
+<noscript>Ative o JavaScript para tocar os instrumentos.</noscript>
+<script src="./sounds.js"></script>
+<script src="./rhythms.js"></script>
+<script src="./lessons.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
