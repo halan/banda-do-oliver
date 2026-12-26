@@ -2,6 +2,10 @@
 
 Piano e bateria para crianças, com músicas guiadas, escalas e ritmos. Funciona offline no Android e no navegador.
 
+| Bateria | Piano |
+|:---:|:---:|
+| ![Bateria com a capivara de fones e uma batida na grade de oito passos](docs/screenshots/bateria.jpg) | ![Teclado de duas oitavas com opções de sons, músicas e escalas](docs/screenshots/piano.jpg) |
+
 ## Rodar no computador
 
 Use Node.js 20 ou posterior com npm. Não há dependências externas.
