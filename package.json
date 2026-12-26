@@ -1,6 +1,6 @@
 {
   "name": "banda-do-oliver",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "private": true,
   "description": "Bateria e piano para montar músicas no tablet",
   "engines": {
@@ -10,6 +10,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "node build-offline.mjs",
     "test": "node --test test/*.test.mjs",
-    "android": "npm run build && npm test && bash scripts/android.sh"
+    "android": "npm run build && npm test && bash scripts/android.sh debug",
+    "android:release": "npm run build && npm test && bash scripts/android.sh release"
   }
 }

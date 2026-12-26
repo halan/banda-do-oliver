@@ -10,3 +10,6 @@ coverage/
 android/build/
 *.keystore
 *.jks
+.android-signing/
+*.p12
+*.pass

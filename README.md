@@ -35,11 +35,16 @@ O app toca amostras locais através da Web Audio API. Bumbo, caixa e a primeira 
 
 Na pasta com estrela, **Testar som** toca uma nota isolada e permite selecionar a Web Audio API ou o reprodutor de mídia do navegador. No modo padrão o teste mede a amplitude na saída do compressor. No alternativo responde ao evento de reprodução do elemento de áudio. Nenhum dos dois consegue observar o volume físico do aparelho. A preferência é local. O modo alternativo pode ter uma latência maior ou restrições de reprodução simultânea dependendo do navegador.
 
-## APK de teste para Android
+## Android
 
-Execute `npm run android` para gerar o HTML offline, rodar os testes e criar o APK assinado em `android/build/`. O script usa as ferramentas locais de `.android-tools/`. Em outro Mac, configure `JAVA_HOME` para o JDK 17 e `ANDROID_HOME` para um SDK com Android Platform 35 e Build Tools 35.0.0. Também é preciso ter Bash, zip e unzip.
+[Baixe o APK da versão mais recente](https://github.com/halan/banda-do-oliver/releases/latest) e abra o arquivo em um aparelho com Android 8 ou posterior e WebView atualizado.
 
-Transfira o APK para o tablet com Android 8 ou posterior e WebView atualizado. Abra o arquivo pelo gerenciador de arquivos. O app usa uma WebView em modo paisagem e guarda músicas separadamente do navegador. Para atualizar sem desinstalar, preserve a chave local `.android-tools/debug.keystore`. Desinstalar apaga as músicas do aplicativo. A chave de teste serve apenas para desenvolvimento.
+A versão 1.12.1 usa a assinatura de produção. O Android impede a instalação sobre as versões de teste anteriores. **Desinstalar apaga as músicas locais.** Se precisar mantê-las, preserve a instalação de teste.
+
+Para compilar, configure `JAVA_HOME` para o JDK 17 e `ANDROID_HOME` para um SDK com Android Platform 35 e Build Tools 35.0.0. Também são necessários Bash, zip e unzip.
+
+- `npm run android` gera o APK de teste.
+- `npm run android:release` gera o APK de produção em `android/build/`. Forneça um keystore PKCS12 em `.android-signing/release.p12` com o alias `oliver` e a senha em `.android-signing/keystore.pass`. A chave e o keystore devem usar a mesma senha. Guarde uma cópia segura dos dois arquivos fora do repositório para assinar futuras atualizações.
 
 ## Sons do teclado
 
